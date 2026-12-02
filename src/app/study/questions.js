@@ -1,0 +1,107 @@
+// Practice questions written from INTRANT's official manuals (Manual general,
+// Manual licencia 01, Manual licencia 02) and Ley 63-17. Not official exam questions.
+// cat: "gen" = permiso de aprendizaje (conocimientos comunes), "moto" = cat. 01, "car" = cat. 02
+// a = index of the correct option
+
+export const QUESTIONS = [
+  // ---------- Conocimientos comunes (permiso de aprendizaje) ----------
+  { id: "g1", cat: "gen", q: "Sin señales, ¿cuál es el límite de velocidad en una zona urbana residencial?", options: ["20 km/h", "30 km/h", "40 km/h", "60 km/h"], a: 1, why: "Ley 63-17, art. 268: zona urbana residencial 30 km/h." },
+  { id: "g2", cat: "gen", q: "¿Límite de velocidad en zonas escolares, de iglesias y cementerios?", options: ["10 km/h", "20 km/h", "30 km/h", "40 km/h"], a: 1, why: "Escuelas, iglesias y cementerios: 20 km/h." },
+  { id: "g3", cat: "gen", q: "Sin señales, ¿límite en avenidas urbanas?", options: ["40 km/h", "50 km/h", "60 km/h", "80 km/h"], a: 2, why: "Avenidas urbanas: 60 km/h (igual que zona rural, túneles y elevados)." },
+  { id: "g4", cat: "gen", q: "En una estación de peaje, en el sentido de pago, la velocidad máxima es:", options: ["10 km/h", "20 km/h", "40 km/h", "60 km/h"], a: 0, why: "Peajes: 10 km/h en el sentido de pago y 40 km/h en el sentido sin pago." },
+  { id: "g5", cat: "gen", q: "En autopistas y autovías la velocidad máxima puede llegar hasta:", options: ["80 km/h", "100 km/h", "120 km/h", "140 km/h"], a: 2, why: "Hasta 120 km/h, según lo establezca el MOPC." },
+  { id: "g6", cat: "gen", q: "Tasa máxima de alcohol en sangre para un conductor general (vehículo particular):", options: ["0.0 g/l", "0.2 g/l", "0.5 g/l", "0.8 g/l"], a: 2, why: "General: 0.5 g/l en sangre o 0.25 mg/l en aire espirado." },
+  { id: "g7", cat: "gen", q: "Un conductor con permiso de aprendizaje puede conducir con una tasa de alcohol de:", options: ["0.0 (nada)", "0.2 g/l", "0.25 mg/l", "0.5 g/l"], a: 0, why: "Aprendices, transporte público y carga: 0.0." },
+  { id: "g8", cat: "gen", q: "Semáforo con luz amarilla intermitente significa:", options: ["Detenerse por completo", "Reducir la velocidad y tomar precauciones", "Prioridad absoluta", "Semáforo dañado, ignorarlo"], a: 1, why: "Amarillo intermitente: reducir velocidad y precaución." },
+  { id: "g9", cat: "gen", q: "Semáforo con luz roja intermitente significa:", options: ["Seguir sin detenerse", "Detenerse y luego continuar con precaución", "Girar solo a la derecha", "Acelerar para cruzar"], a: 1, why: "Rojo intermitente: funciona como un PARE." },
+  { id: "g10", cat: "gen", q: "Con luz amarilla fija usted debe:", options: ["Acelerar para pasar", "Detenerse antes de la intersección, salvo que ya esté sobre o pasada la línea", "Tocar bocina y seguir", "Detenerse dentro de la intersección"], a: 1, why: "Amarillo: detenerse, excepto si ya está sobre la línea de detención o la pasó." },
+  { id: "g11", cat: "gen", q: "Con luz verde, no debe entrar a la intersección si no tiene espacio para avanzar al menos:", options: ["2 m", "5 m", "10 m", "20 m"], a: 2, why: "Debe haber espacio para al menos 10 m después de la intersección." },
+  { id: "g12", cat: "gen", q: "¿Qué forma tiene la señal de PARE?", options: ["Triangular", "Circular", "Octagonal", "Rombo"], a: 2, why: "PARE es octagonal; CEDA EL PASO es triangular." },
+  { id: "g13", cat: "gen", q: "Las señales preventivas (P) suelen ser:", options: ["Rectángulo verde", "Rombo amarillo con símbolo negro", "Círculo rojo", "Rectángulo azul"], a: 1, why: "Preventivas: forma de rombo, fondo amarillo, símbolo y borde negros." },
+  { id: "g14", cat: "gen", q: "Las señales informativas de destino suelen ser:", options: ["Rectangulares, fondo verde, texto blanco", "Rombo amarillo", "Octagonales rojas", "Triangulares blancas"], a: 0, why: "Informativas: rectangulares, mayormente fondo verde con letras blancas." },
+  { id: "g15", cat: "gen", q: "Si un agente de tránsito da una orden contraria a un semáforo, usted obedece:", options: ["El semáforo", "La señal vertical", "Al agente", "Las marcas en el pavimento"], a: 2, why: "Prioridad: agentes > señales verticales > marcas viales > señales temporales > semáforos." },
+  { id: "g16", cat: "gen", q: "Una señal reglamentaria con una barra diagonal roja indica:", options: ["Prohibición", "Obligación", "Información", "Advertencia de curva"], a: 0, why: "La barra diagonal roja en una señal reglamentaria significa prohibición." },
+  { id: "g17", cat: "gen", q: "En una línea combinada (continua + discontinua), ¿cuándo puede rebasar?", options: ["Siempre", "Nunca", "Cuando la línea de su lado (izquierda) es discontinua", "Cuando la línea de su lado es continua"], a: 2, why: "Si la línea a su izquierda es continua, no rebase. Si es discontinua, puede si las condiciones lo permiten." },
+  { id: "g18", cat: "gen", q: "Una línea amarilla continua en el contén significa:", options: ["Parqueo permitido", "Prohibido estacionar y detenerse", "Solo carga y descarga", "Zona de taxis"], a: 1, why: "Amarilla continua en el contén: no estacionar ni detenerse." },
+  { id: "g19", cat: "gen", q: "Las señales manuales del conductor se hacen con:", options: ["El brazo derecho", "El brazo izquierdo, al menos 50 m antes", "Cualquier brazo, 10 m antes", "La bocina"], a: 1, why: "Con el brazo izquierdo, al menos 50 m antes del giro o la parada." },
+  { id: "g20", cat: "gen", q: "La luz direccional debe encenderse antes de girar al menos a:", options: ["10 m", "25 m", "50 m", "100 m"], a: 2, why: "Mínimo 50 m antes de girar (art. 235)." },
+  { id: "g21", cat: "gen", q: "¿Por qué lado se rebasa normalmente?", options: ["Por la derecha", "Por la izquierda", "Por el paseo", "Por cualquier lado"], a: 1, why: "Se rebasa por la izquierda. Nunca use el paseo." },
+  { id: "g22", cat: "gen", q: "Está prohibido rebasar en una intersección o a menos de:", options: ["10 m antes", "20 m antes", "50 m antes", "100 m antes"], a: 2, why: "No rebase en la intersección ni dentro de los 50 m anteriores." },
+  { id: "g23", cat: "gen", q: "Dos vehículos llegan al mismo tiempo a una intersección sin señales desde vías distintas. ¿Quién cede?", options: ["El de la derecha", "El de la izquierda cede al de la derecha", "El más grande", "El que toque bocina primero"], a: 1, why: "El de la izquierda cede el paso al de la derecha." },
+  { id: "g24", cat: "gen", q: "Al girar a la izquierda, usted debe ceder el paso a:", options: ["Nadie", "Los vehículos que vienen de frente", "Solo a los peatones", "Los que vienen detrás"], a: 1, why: "Quien gira a la izquierda cede a los vehículos que vienen en sentido contrario." },
+  { id: "g25", cat: "gen", q: "Se acerca un vehículo de emergencia con sirena y luces. Usted debe:", options: ["Acelerar", "Moverse a la derecha y detenerse si es necesario", "Frenar en seco en su carril", "Seguirlo de cerca"], a: 1, why: "Hágase a la derecha y deténgase si es necesario." },
+  { id: "g26", cat: "gen", q: "Distancia mínima detrás de un vehículo que presta un servicio de emergencia:", options: ["10 m", "30 m", "90 m", "150 m"], a: 2, why: "Al menos 90 m detrás de un vehículo de emergencia." },
+  { id: "g27", cat: "gen", q: "Está prohibido estacionar a menos de ___ de un hidrante.", options: ["1 m", "5 m", "10 m", "20 m"], a: 1, why: "5 m de un hidrante y 5 m de una esquina." },
+  { id: "g28", cat: "gen", q: "Está prohibido estacionar a menos de ___ de una parada de transporte público.", options: ["5 m", "10 m", "20 m", "50 m"], a: 2, why: "20 m de una parada de transporte público (y 20 m del riel en un cruce ferroviario)." },
+  { id: "g29", cat: "gen", q: "Sobre el celular al conducir:", options: ["Se permite si va despacio", "Prohibido si distrae; se permite el manos libres", "Permitido en semáforos", "Totalmente permitido"], a: 1, why: "Prohibido el uso que distraiga; el manos libres está permitido." },
+  { id: "g30", cat: "gen", q: "¿Cuánto tiempo es válido el permiso de aprendizaje?", options: ["30 días", "3 meses", "6 meses, renovable", "2 años"], a: 2, why: "6 meses, renovable por otros 6. Pasado un año sin licencia, repite el teórico." },
+  { id: "g31", cat: "gen", q: "Con permiso de aprendizaje usted:", options: ["Puede conducir solo de día y de noche", "Debe ir acompañado y no puede conducir de noche", "Puede llevar pasajeros de pago", "Puede conducir en cualquier categoría"], a: 1, why: "El aprendiz va acompañado, no conduce solo ni de noche." },
+  { id: "g32", cat: "gen", q: "Un peatón ya empezó a cruzar por el paso peatonal. Usted:", options: ["Toca bocina para que se apure", "Le cede el paso", "Pasa por detrás", "Pasa si tiene verde"], a: 1, why: "Debe ceder el paso al peatón que inició el cruce." },
+  { id: "g33", cat: "gen", q: "Una zona escolar se extiende a cada lado del frente de la escuela:", options: ["10 m", "25 m", "50 m", "100 m"], a: 2, why: "50 m a cada lado del frente de la escuela." },
+  { id: "g34", cat: "gen", q: "En un accidente, a un motorista herido usted:", options: ["Le quita el casco de inmediato", "No le quita el casco", "Le da agua", "Lo sienta"], a: 1, why: "No quite el casco, no mueva al herido (salvo fuego o explosión) y no le dé bebidas ni medicinas." },
+  { id: "g35", cat: "gen", q: "Para apagar un fuego en un vehículo NUNCA use:", options: ["Extintor", "Manta", "Arena", "Agua"], a: 3, why: "Use extintor, mantas o arena; nunca agua." },
+  { id: "g36", cat: "gen", q: "La llamada \"hora de oro\" tras un accidente se refiere a:", options: ["Los primeros 60 minutos", "Los primeros 10 minutos", "Las primeras 24 horas", "La hora del seguro"], a: 0, why: "Los primeros 60 minutos son críticos para la supervivencia. Llame al 9-1-1." },
+  { id: "g37", cat: "gen", q: "Si cambia sus datos (como la dirección), debe informarlo al INTRANT en:", options: ["15 días", "30 días", "6 meses", "No hace falta"], a: 0, why: "Los cambios de datos se informan en 15 días." },
+  { id: "g38", cat: "gen", q: "Las licencias de categorías 01 y 02 son válidas por:", options: ["2 años", "4 años (hasta los 65)", "6 años", "10 años"], a: 1, why: "4 años hasta los 65; después, 2 años." },
+  { id: "g39", cat: "gen", q: "Está prohibido estacionar a menos de ___ de una señal de PARE o CEDA EL PASO.", options: ["1 m", "5 m", "10 m", "30 m"], a: 2, why: "10 m de las señales PARE, CEDA EL PASO o CURVAS." },
+  { id: "g40", cat: "gen", q: "El uso de la bocina está prohibido:", options: ["En autopistas", "En zonas de hospitales y clínicas", "De día", "Al rebasar en carretera"], a: 1, why: "La señal R-14 prohíbe la bocina; también está prohibida en zonas de hospitales y clínicas." },
+
+  // ---------- Categoría 01: motocicletas ----------
+  { id: "m1", cat: "moto", q: "Tasa máxima de alcohol para conductores de motocicleta:", options: ["0.0 g/l", "0.2 g/l en sangre", "0.5 g/l en sangre", "0.8 g/l"], a: 1, why: "Motoristas: 0.2 g/l en sangre o 0.1 mg/l en aire espirado." },
+  { id: "m2", cat: "moto", q: "La categoría 01a permite motocicletas de hasta:", options: ["50 cc", "125 cc", "250 cc", "Sin límite"], a: 1, why: "01a: hasta 125 cc y 11 kW, desde los 16 años." },
+  { id: "m3", cat: "moto", q: "Para la categoría 01b (más de 125 cc) se requiere:", options: ["16 años", "18 años y 2 años con la 01a", "21 años", "Solo el permiso"], a: 1, why: "01b: 18 años y 2 años de experiencia con la 01a." },
+  { id: "m4", cat: "moto", q: "¿Cuántas personas como máximo lleva una motocicleta?", options: ["1", "2", "3", "Las que quepan"], a: 1, why: "Diseñada para un máximo de dos personas; el pasajero va detrás." },
+  { id: "m5", cat: "moto", q: "Sobre el casco, es obligatorio que:", options: ["Sea de cualquier tipo", "Esté homologado y con la correa abrochada siempre", "Solo lo use el conductor", "Se use solo en carretera"], a: 1, why: "Conductor y pasajero llevan casco homologado y la correa siempre bien abrochada." },
+  { id: "m6", cat: "moto", q: "El tipo de casco que más protege es el:", options: ["Demi-jet", "Jet", "Modular", "Integral"], a: 3, why: "El integral es el recomendado; el demi-jet es el que menos protege." },
+  { id: "m7", cat: "moto", q: "¿Qué porcentaje de la frenada puede aportar el freno delantero?", options: ["30%", "50%", "Al menos 70%", "100%"], a: 2, why: "Delantero: al menos 70%; trasero: alrededor del 30%. Ambos juntos frenan en menos distancia." },
+  { id: "m8", cat: "moto", q: "Frenada de emergencia en recta, según el manual:", options: ["Solo el delantero", "Primero el trasero y luego el delantero sin soltar el trasero", "Solo el trasero", "Frenar con el motor nada más"], a: 1, why: "Trasero primero, después el delantero sin soltar el trasero." },
+  { id: "m9", cat: "moto", q: "En las curvas usted debe:", options: ["Frenar fuerte dentro de la curva", "Reducir la velocidad antes de entrar", "Acelerar al máximo", "Mirar la rueda delantera"], a: 1, why: "Reduzca antes, no frene en la curva y mire hacia el punto de fuga." },
+  { id: "m10", cat: "moto", q: "Sobre la luz delantera, el manual recomienda:", options: ["Solo de noche", "Encendida siempre, también de día", "Solo con lluvia", "Apagada en ciudad"], a: 1, why: "Mantenga la luz encendida siempre, incluso de día." },
+  { id: "m11", cat: "moto", q: "Además del casco, el motorista debe llevar:", options: ["Chaleco reflectante", "Guantes de tela", "Gafas oscuras", "Nada más"], a: 0, why: "Conductores y pasajeros con casco; el motorista lleva además chaleco reflectante." },
+  { id: "m12", cat: "moto", q: "Si los frenos de disco están mojados:", options: ["No pasa nada", "Pierden eficacia: frene suave de vez en cuando para secarlos", "Frenan mejor", "Apague el motor"], a: 1, why: "Evite charcos y frene suavemente de vez en cuando para secarlos." },
+  { id: "m13", cat: "moto", q: "Antes de arrancar, la llave de paso de combustible debe estar:", options: ["Cerrada", "Abierta", "En reserva siempre", "No importa"], a: 1, why: "Abierta; si no, el motor se apaga cuando se vacía el conducto." },
+  { id: "m14", cat: "moto", q: "Los motoristas NO pueden:", options: ["Circular por túneles o pasos a desnivel", "Usar luces de día", "Llevar casco integral", "Usar chaleco"], a: 0, why: "Prohibido agarrarse a vehículos en marcha, usar túneles o pasos a desnivel y circular en contra." },
+  { id: "m15", cat: "moto", q: "Edad mínima para la categoría 01a:", options: ["14 años", "16 años", "18 años", "21 años"], a: 1, why: "01a: 16 años. 01b: 18 años." },
+
+  // ---------- Categoría 02: vehículos livianos ----------
+  { id: "c1", cat: "car", q: "La categoría 02 autoriza vehículos con MMA de hasta:", options: ["2,000 kg", "3,500 kg", "5,000 kg", "7,500 kg"], a: 1, why: "Hasta 3,500 kg y menos de 9 pasajeros, incluido el conductor." },
+  { id: "c2", cat: "car", q: "Distancia de seguridad mínima en zona urbana:", options: ["1 segundo", "2 segundos", "5 segundos", "10 segundos"], a: 1, why: "2 segundos en ciudad y 3 en carretera." },
+  { id: "c3", cat: "car", q: "Distancia de seguridad mínima en carretera:", options: ["1 segundo", "2 segundos", "3 segundos", "6 segundos"], a: 2, why: "3 segundos en carretera; añada al menos 1 más con lluvia, fatiga o si le siguen muy de cerca." },
+  { id: "c4", cat: "car", q: "Con lluvia, la distancia de seguridad debe:", options: ["Reducirse", "Aumentar al menos 1 segundo", "Mantenerse igual", "Reducirse a la mitad"], a: 1, why: "Con lluvia la frenada puede duplicarse: añada al menos 1 segundo." },
+  { id: "c5", cat: "car", q: "Los niños de hasta 12 años deben viajar:", options: ["En el asiento delantero", "En los asientos traseros", "Donde quieran", "En brazos de un adulto"], a: 1, why: "Ley 63-17, art. 69: hasta 12 años van atrás (salvo camionetas de una cabina)." },
+  { id: "c6", cat: "car", q: "Un niño de 6 a 12 años debe usar:", options: ["Nada, solo el cinturón", "Un elevador para usar bien el cinturón trasero", "Silla mirando hacia atrás", "El regazo de un adulto"], a: 1, why: "Hasta 6 años: silla especial. De 6 a 12: elevador." },
+  { id: "c7", cat: "car", q: "Las sillas de los grupos 0 y 0+ (bebés) se instalan:", options: ["Mirando hacia atrás", "Mirando hacia delante", "En el asiento del conductor", "De lado"], a: 0, why: "Grupos 0 y 0+ van mirando hacia atrás." },
+  { id: "c8", cat: "car", q: "La luz larga (de carretera):", options: ["Se usa en la ciudad", "No se usa en poblado y se cambia a corta si puede deslumbrar", "Se usa siempre de noche", "Solo con neblina"], a: 1, why: "Larga: carreteras mal iluminadas a más de 40 km/h; cambie a corta ante posible deslumbramiento." },
+  { id: "c9", cat: "car", q: "Si hace aquaplaning:", options: ["Frenar fuerte", "Acelerar", "Dejar de acelerar, sujetar firme el volante y esperar a recuperar adherencia", "Girar bruscamente"], a: 2, why: "No acelere ni frene; sujete el volante y espere." },
+  { id: "c10", cat: "car", q: "Si se enciende el testigo de presión de aceite:", options: ["Falta gasolina", "La presión de aceite está por debajo del mínimo", "La batería está cargada", "Las luces están encendidas"], a: 1, why: "Indica presión de aceite por debajo del mínimo; el testigo de carga avisa de fallas del alternador o la correa." },
+  { id: "c11", cat: "car", q: "La presión de los neumáticos se revisa:", options: ["En caliente, cada año", "En frío, al menos 1 o 2 veces al mes", "Solo en la inspección", "Nunca"], a: 1, why: "En frío, 1 o 2 veces al mes como mínimo y antes de viajes largos." },
+  { id: "c12", cat: "car", q: "Al rebasar a un ciclista o vehículo, la separación lateral mínima es:", options: ["0.5 m", "1 m", "1.5 m", "3 m"], a: 2, why: "Separación lateral mínima de 1.50 m." },
+  { id: "c13", cat: "car", q: "En tráfico urbano, mire los retrovisores cada:", options: ["1 minuto", "5 a 10 segundos", "30 segundos", "Solo al cambiar de carril"], a: 1, why: "5 a 10 s en ciudad; 10 a 15 s en carretera sin tráfico." },
+  { id: "c14", cat: "car", q: "Si derrapa el eje trasero (sobreviraje):", options: ["Frenar fuerte", "Girar el volante hacia el lado del derrape y dejar de acelerar", "Girar hacia el lado contrario y acelerar", "Soltar el volante"], a: 1, why: "Corrija hacia el lado del derrape y suelte el acelerador." },
+  { id: "c15", cat: "car", q: "Detenido detrás de otro vehículo, deje una distancia de:", options: ["Pegado", "2 a 3 metros", "10 metros", "20 metros"], a: 1, why: "2 a 3 m; si es el último de la fila en un atasco, 5 a 6 m." },
+  { id: "c16", cat: "car", q: "Una \"parada\" (no estacionamiento) es inmovilizar el vehículo por:", options: ["Menos de 2 minutos sin abandonarlo", "Hasta 10 minutos", "Cualquier tiempo con luces", "Más de 5 minutos"], a: 0, why: "Parada: menos de 2 minutos sin dejar el vehículo." },
+  { id: "c17", cat: "car", q: "En la prueba práctica, la marcha atrás como maniobra complementaria no debe pasar de:", options: ["5 m", "15 m", "30 m", "50 m"], a: 1, why: "Máximo 15 m de marcha atrás." },
+];
+
+export const CATS = {
+  gen: { label: "Permiso (común)", short: "Común" },
+  moto: { label: "Moto · Cat. 01", short: "Moto" },
+  car: { label: "Carro · Cat. 02", short: "Carro" },
+};
+
+export const RESOURCES = [
+  { group: "Official INTRANT manuals (study these)", items: [
+    { label: "Manual general: permiso de aprendizaje (common knowledge, the permit exam)", href: "https://ov.intrant.gob.do/assets/Documentos/Manual%20general-online-26%20feb.pdf" },
+    { label: "Manual licencia categoría 01: motocicletas", href: "https://ov.intrant.gob.do/assets/Documentos/Manual-licencia%2001-online.pdf" },
+    { label: "Manual licencia categoría 02: vehículos livianos (carro)", href: "https://ov.intrant.gob.do/assets/Documentos/Manual%20licencia-02-online-26-FEB.pdf" },
+    { label: "INTRANT Oficina Virtual (registration and payment)", href: "https://ov.intrant.gob.do" },
+  ]},
+  { group: "The law", items: [
+    { label: "Ley 63-17 de Movilidad, Transporte Terrestre, Tránsito y Seguridad Vial (PDF)", href: "https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/63-17.pdf" },
+  ]},
+  { group: "More practice (unofficial)", items: [
+    { label: "Open Exam Prep: INTRANT cat. 02 carro, 100 questions", href: "https://open-exam-prep.com/practice/do-intrant-categoria-02-vehiculos-livianos" },
+    { label: "Open Exam Prep: INTRANT cat. 01 moto, 100 questions", href: "https://open-exam-prep.com/practice/do-intrant-categoria-01-motocicletas" },
+    { label: "Open Exam Prep: all INTRANT exams", href: "https://open-exam-prep.com/practice/exams/driving/do-intrant" },
+  ]},
+];
