@@ -7,8 +7,35 @@ const maps = (q) =>
 
 const STEPS = [
   {
-    id: "permit",
+    id: "record",
     n: 1,
+    when: "Before Dec 18 · from Japan",
+    where: "Online · PGR",
+    title: "Criminal-record certificate",
+    es: "Certificación de No Antecedentes Penales (papel de buena conducta) · PGR",
+    map: "https://portal.servicios.pgr.gob.do",
+    mapLabel: "PGR online portal",
+    summary:
+      "INTRANT asks first-time applicants for this certificate together with the cédula, so get it BEFORE the Moca appointment. It comes from the Procuraduría (PGR), and you can get it online in a few minutes with your cédula.",
+    flow: [
+      "Go to portal.servicios.pgr.gob.do and register or log in",
+      "Pay RD$800 by card (or with the CAS code from a Banreservas receipt)",
+      "Choose “Solicitar Certificación de Buena Conducta” and enter the payment code",
+      "It's generated right away: download it, save it to your phone and email it to yourself",
+      "Print it and bring the paper copy to INTRANT in Moca",
+    ],
+    bring: [
+      "Certificate downloaded and saved on my phone",
+      "Printed copy packed for Moca",
+    ],
+    cost: "RD$800 (it went up from RD$600 in 2026).",
+    deadline:
+      "These certificates are usually valid for a limited time (often 30–90 days), so don't get it too early. A week or two before Dec 18 is safe. If it shows wrong data or a record you don't recognize, you have to fix it at a PGR Centro de Atención al Ciudadano, which is another reason to do it before you fly.",
+    ask: [],
+  },
+  {
+    id: "permit",
+    n: 2,
     when: "Fri, Dec 18",
     where: "Moca, Espaillat",
     title: "Learner's permit",
@@ -26,12 +53,13 @@ const STEPS = [
     ],
     bring: [
       "Current cédula",
+      "Printed criminal-record certificate (papel de buena conducta, step 1)",
       "US passport",
       "Payment receipt (comprobante de pago)",
       "Glasses or contacts if you use them",
       "Pesos/card for fees",
     ],
-    cost: "Permit about RD$2,900 (about RD$3,500 with the criminal-record certificate). Check the current price before you pay.",
+    cost: "Permit RD$2,900, about RD$3,700 with the RD$800 criminal-record certificate. Check the current price before you pay.",
     ask: [
       "How soon after the permit can I take the practical test?",
       "Can I book the practical test here in Moca before Dec 31?",
@@ -40,7 +68,7 @@ const STEPS = [
   },
   {
     id: "cedula",
-    n: 2,
+    n: 3,
     when: "After Moca",
     where: "Jarabacoa, La Vega",
     title: "New cédula, Jarabacoa address",
@@ -69,7 +97,7 @@ const STEPS = [
   },
   {
     id: "practical",
-    n: 3,
+    n: 4,
     when: "After the permit",
     where: "INTRANT (Moca or another office)",
     title: "Practical test → licence (carro and/or moto)",
@@ -110,6 +138,7 @@ const LINKS = [
   { label: "Study page", href: "/study/" },
   { label: "INTRANT (licences)", href: "https://www.intrant.gob.do" },
   { label: "JCE (cédula)", href: "https://jce.gob.do" },
+  { label: "PGR (background check)", href: "https://portal.servicios.pgr.gob.do" },
   { label: "DGT canje (Spain)", href: SPAIN.link },
 ];
 
@@ -117,7 +146,7 @@ const KEY = "rd-arrival-checks-v1";
 
 export default function Home() {
   const [checks, setChecks] = useState({});
-  const [open, setOpen] = useState("permit");
+  const [open, setOpen] = useState("record");
 
   useEffect(() => {
     try {
@@ -151,9 +180,9 @@ export default function Home() {
         <p className="kicker">Plan de llegada · December 2026</p>
         <h1>Landing in the DR</h1>
         <p className="lede">
-          Three stops, in order: the permit in Moca, the cédula in Jarabacoa,
-          then the practical test, so I leave with a licence I can swap in
-          Spain.
+          In order: the background check online before I fly, the permit in
+          Moca, the cédula in Jarabacoa, then the practical test, so I leave
+          with a licence I can swap in Spain.
         </p>
         <div className="progress">
           <div className="bar">
@@ -263,7 +292,7 @@ export default function Home() {
       </ol>
 
       <section className="spain">
-        <p className="kicker">Step 4 · January 2027</p>
+        <p className="kicker">Step 5 · January 2027</p>
         <h2>{SPAIN.title}</h2>
         <p className="es">{SPAIN.es}</p>
         <ul>
