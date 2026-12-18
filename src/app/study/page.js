@@ -6,7 +6,7 @@ import { QUESTIONS, CATS, RESOURCES } from "./questions";
 
 const EXAM_LEN = 20;
 const SECONDS = 60;
-const PASS = 0.65;
+const PASS = 0.8; // Resolución NT 003-2019, art. 21: at least 80% correct
 const MISSED_KEY = "rd-study-missed-v1";
 
 // Real exam simulation. INTRANT doesn't publish the exact count:
@@ -173,8 +173,8 @@ export default function Study() {
           <p className="kicker">Estudio · INTRANT</p>
           <h1>Theory test practice</h1>
           <p className="lede">
-            The permit exam is a common-knowledge test: about 20 questions, 60
-            seconds each, and you need 65 points to pass. One learner&apos;s permit
+            The permit exam is a common-knowledge test: 20 to 30 questions, about
+            a minute each, and you need 80% correct to pass. One learner&apos;s permit
             covers both moto (01) and carro (02), so you can go on to the
             practical test for either.
           </p>
@@ -202,7 +202,7 @@ export default function Study() {
               Practice: see the answer after each question
             </button>
             <button className="btn ghost" onClick={() => start("exam")}>
-              Mock exam: {EXAM_LEN} questions · {SECONDS}s each · pass at 65%
+              Mock exam: {EXAM_LEN} questions · {SECONDS}s each · pass at {Math.round(PASS * 100)}%
             </button>
             <div className="realBox">
               <strong>Real exam simulation</strong>
