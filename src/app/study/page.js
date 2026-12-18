@@ -9,6 +9,15 @@ const SECONDS = 60;
 const PASS = 0.65;
 const MISSED_KEY = "rd-study-missed-v1";
 
+// Real exam simulation. INTRANT doesn't publish the exact count:
+// 2026 prep sites report 40 questions / 45 min / 32 to pass; Resolución NT 003-2019
+// says up to 30 questions, 1 minute each, 80% to pass.
+const REAL_PASS = 0.8;
+const REAL_FORMATS = [
+  { id: "40", n: 40, minutes: 45, note: "What 2026 prep sites report" },
+  { id: "30", n: 30, minutes: 30, note: "Official rule (NT 003-2019): up to 30, 1 min each" },
+];
+
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -47,6 +56,10 @@ export default function Study() {
   const [answers, setAnswers] = useState([]);
   const [left, setLeft] = useState(SECONDS);
   const [missed, setMissed] = useState([]);
+  const [fmt, setFmt] = useState(REAL_FORMATS[0]);
+  const [sel, setSel] = useState([]); // real exam: picked option per question (null = blank)
+  const [flags, setFlags] = useState([]); // real exam: marked question indexes
+  const [endsAt, setEndsAt] = useState(0);
   const timer = useRef(null);
 
   useEffect(() => {
@@ -72,6 +85,7 @@ export default function Study() {
     let list;
     if (m === "missed") list = QUESTIONS.filter((q) => missed.includes(q.id));
     else if (m === "exam") list = shuffle(poolFor(track)).slice(0, EXAM_LEN);
+    else if (m === "real") list = shuffle(poolFor(track)).slice(0, fmt.n);
     else list = shuffle(poolFor(track));
     if (!list.length) return;
     setQs(prepare(list));
@@ -80,6 +94,12 @@ export default function Study() {
     setPicked(null);
     setAnswers([]);
     setLeft(SECONDS);
+    if (m === "real") {
+      setSel(Array(list.length).fill(null));
+      setFlags([]);
+      setEndsAt(Date.now() + fmt.minutes * 60000);
+      setLeft(fmt.minutes * 60);
+    }
   };
 
   const finished = mode && i >= qs.length;
@@ -96,10 +116,28 @@ export default function Study() {
     return () => clearInterval(timer.current);
   }, [mode, i, finished]);
 
+  // real exam: one clock for the whole test
+  useEffect(() => {
+    if (mode !== "real" || finished) return;
+    const t = setInterval(() => {
+      setLeft(Math.max(0, Math.round((endsAt - Date.now()) / 1000)));
+    }, 1000);
+    return () => clearInterval(t);
+  }, [mode, finished, endsAt]);
+
   useEffect(() => {
     if (mode === "exam" && !finished && left === 0) answer(-1);
+    if (mode === "real" && !finished && left === 0) submitReal();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left]);
+
+  const submitReal = () => {
+    const res = qs.map((q, k) => ({ id: q.id, picked: sel[k] ?? -1, ok: sel[k] === q.a }));
+    setAnswers(res);
+    const add = res.filter((r) => !r.ok && !missed.includes(r.id)).map((r) => r.id);
+    if (add.length) saveMissed([...missed, ...add]);
+    setI(qs.length);
+  };
 
   const answer = (optIndex) => {
     if (picked !== null && mode !== "exam") return;
@@ -166,6 +204,31 @@ export default function Study() {
             <button className="btn ghost" onClick={() => start("exam")}>
               Mock exam: {EXAM_LEN} questions · {SECONDS}s each · pass at 65%
             </button>
+            <div className="realBox">
+              <strong>Real exam simulation</strong>
+              <span>
+                One clock for the whole test, like the computer exam. Move between
+                questions, change answers, mark ones to come back to, and submit at
+                the end. No answers are shown until you finish. Pass at 80%.
+              </span>
+              <div className="fmts">
+                {REAL_FORMATS.map((f) => (
+                  <button
+                    key={f.id}
+                    className={`fmt ${fmt.id === f.id ? "on" : ""}`}
+                    onClick={() => setFmt(f)}
+                  >
+                    <strong>
+                      {f.n} preguntas · {f.minutes} min · {Math.ceil(f.n * REAL_PASS)} para aprobar
+                    </strong>
+                    <span>{f.note}</span>
+                  </button>
+                ))}
+              </div>
+              <button className="btn" onClick={() => start("real")}>
+                Start real exam
+              </button>
+            </div>
             {missed.length > 0 && (
               <button className="btn ghost warnBtn" onClick={() => start("missed")}>
                 Review my {missed.length} missed question{missed.length > 1 ? "s" : ""}
@@ -202,17 +265,21 @@ export default function Study() {
 
   // ---------- Results ----------
   if (finished) {
-    const passed = pct >= PASS;
+    const passMark = mode === "real" ? REAL_PASS : PASS;
+    const bar = Math.round(passMark * 100);
+    const passed = pct >= passMark;
     const wrong = answers.filter((a) => !a.ok);
     return (
       <main className="wrap">
         <header className="hero">
-          <p className="kicker">{mode === "exam" ? "Mock exam" : "Practice"} · results</p>
+          <p className="kicker">
+            {mode === "real" ? "Real exam simulation" : mode === "exam" ? "Mock exam" : "Practice"} · results
+          </p>
           <h1 className={passed ? "pass" : "fail"}>
             {score}/{qs.length} · {Math.round(pct * 100)}
           </h1>
           <p className="lede">
-            {passed ? "Aprobado. That clears the 65-point bar." : "No aprobado yet. You need 65 to pass."}
+            {passed ? `Aprobado. That clears the ${bar}-point bar.` : `No aprobado yet. You need ${bar} to pass.`}
           </p>
         </header>
 
@@ -227,7 +294,9 @@ export default function Study() {
                     <p className="rq">{q.q}</p>
                     <p className="ra">
                       ✓ {q.options[q.a]}
-                      {w.picked === -1 && <span className="timeout"> (time ran out)</span>}
+                      {w.picked === -1 && (
+                        <span className="timeout">{mode === "real" ? " (sin responder)" : " (time ran out)"}</span>
+                      )}
                     </p>
                     <p className="rw">{q.why}</p>
                   </li>
@@ -242,6 +311,84 @@ export default function Study() {
             Again
           </button>
           <button className="btn ghost" onClick={() => setMode(null)}>Back to study menu</button>
+        </div>
+      </main>
+    );
+  }
+
+  // ---------- Real exam question ----------
+  if (mode === "real") {
+    const answered = sel.filter((x) => x !== null).length;
+    const clock = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+    const marked = flags.includes(i);
+    const choose = (oi) =>
+      setSel((p) => {
+        const n = [...p];
+        n[i] = oi;
+        return n;
+      });
+    const toggleFlag = () => setFlags((f) => (f.includes(i) ? f.filter((x) => x !== i) : [...f, i]));
+    const finish = () => {
+      const blank = qs.length - answered;
+      const msg = blank ? `Te faltan ${blank} sin responder. ¿Terminar el examen?` : "¿Terminar el examen?";
+      if (window.confirm(msg)) submitReal();
+    };
+    const exit = () => {
+      if (window.confirm("¿Salir? Perderás este intento.")) setMode(null);
+    };
+    return (
+      <main className="wrap">
+        <div className="qtop">
+          <button className="back linkish" onClick={exit}>✕ Exit</button>
+          <span className="tag">{CATS[current.cat].short}</span>
+          <span className="qcount">{i + 1}/{qs.length}</span>
+          <span className={`clock ${left <= 300 ? "low" : ""}`}>{clock}</span>
+        </div>
+        <div className="bar thin">
+          <span style={{ width: `${(answered / qs.length) * 100}%` }} />
+        </div>
+
+        <h2 className="question">{current.q}</h2>
+
+        <ul className="opts">
+          {current.order.map((oi, k) => (
+            <li key={oi}>
+              <button className={`opt ${sel[i] === oi ? "sel" : ""}`} onClick={() => choose(oi)}>
+                <b className="letter">{String.fromCharCode(65 + k)}</b>
+                {current.options[oi]}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="qnav">
+          <button className="btn ghost" onClick={() => setI(i - 1)} disabled={i === 0}>← Anterior</button>
+          <button className={`btn ghost ${marked ? "warnBtn" : ""}`} onClick={toggleFlag}>
+            {marked ? "★ Marcada" : "☆ Marcar"}
+          </button>
+          {i + 1 < qs.length ? (
+            <button className="btn" onClick={() => setI(i + 1)}>Siguiente →</button>
+          ) : (
+            <button className="btn" onClick={finish}>Terminar</button>
+          )}
+        </div>
+
+        <div className="grid">
+          {qs.map((_, k) => (
+            <button
+              key={k}
+              className={`cell ${sel[k] !== null ? "done" : ""} ${flags.includes(k) ? "flagged" : ""} ${k === i ? "cur" : ""}`}
+              onClick={() => setI(k)}
+            >
+              {k + 1}
+            </button>
+          ))}
+        </div>
+        <p className="fine">
+          {answered}/{qs.length} respondidas · {flags.length} marcadas
+        </p>
+        <div className="actions">
+          <button className="btn ghost" onClick={finish}>Terminar examen</button>
         </div>
       </main>
     );
